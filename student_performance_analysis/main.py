@@ -10,13 +10,16 @@ from sklearn.linear_model import LinearRegression
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.metrics import r2_score, mean_squared_error
 from sklearn.preprocessing import LabelEncoder, StandardScaler
+import joblib
 import warnings
 import os
 
 warnings.filterwarnings('ignore')
 
 OUTPUT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'output')
+MODELS_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'models')
 os.makedirs(OUTPUT_DIR, exist_ok=True)
+os.makedirs(MODELS_DIR, exist_ok=True)
 
 print("=" * 70)
 print("  ANALYSIS AND PREDICTION OF STUDENT ACADEMIC PERFORMANCE")
@@ -298,6 +301,19 @@ rf_model.fit(X_train, y_train)
 rf_pred = rf_model.predict(X_test)
 print("Random Forest model trained successfully.")
 
+# Save trained models, scaler, and encoders
+print("\n--- Saving Models to disk ---")
+joblib.dump(lr_model,  os.path.join(MODELS_DIR, 'linear_regression.pkl'))
+joblib.dump(rf_model,  os.path.join(MODELS_DIR, 'random_forest.pkl'))
+joblib.dump(scaler,    os.path.join(MODELS_DIR, 'scaler.pkl'))
+joblib.dump(le_dict,   os.path.join(MODELS_DIR, 'label_encoders.pkl'))
+joblib.dump(features,  os.path.join(MODELS_DIR, 'feature_names.pkl'))
+print("  models/linear_regression.pkl  -> Linear Regression model")
+print("  models/random_forest.pkl      -> Random Forest model")
+print("  models/scaler.pkl             -> StandardScaler (for preprocessing new data)")
+print("  models/label_encoders.pkl     -> LabelEncoders for categorical columns")
+print("  models/feature_names.pkl      -> Ordered feature list required for prediction")
+
 # =========================================================================
 # 7. MODEL EVALUATION
 # =========================================================================
@@ -432,11 +448,23 @@ d) The relatively modest R² values suggest that student performance is
 
 print("=" * 70)
 print("  ANALYSIS COMPLETE")
-print("  All visualizations saved to the 'output/' directory:")
+print("  Visualizations saved to 'output/':")
 print("    - histograms.png")
 print("    - boxplots.png")
 print("    - correlation_heatmap.png")
 print("    - actual_vs_predicted.png")
 print("    - feature_importance.png")
 print("    - lr_coefficients.png")
+print()
+print("  Trained models saved to 'models/':")
+print("    - linear_regression.pkl  (Linear Regression)")
+print("    - random_forest.pkl      (Random Forest Regressor)")
+print("    - scaler.pkl             (StandardScaler)")
+print("    - label_encoders.pkl     (LabelEncoders for categories)")
+print("    - feature_names.pkl      (Feature order for predictions)")
+print()
+print("  Load a model later with:")
+print("    import joblib")
+print("    model  = joblib.load('models/random_forest.pkl')")
+print("    scaler = joblib.load('models/scaler.pkl')")
 print("=" * 70)
