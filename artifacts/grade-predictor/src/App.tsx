@@ -410,9 +410,9 @@ function GradePredictor() {
                       <div className="space-y-2">
                         <div className="flex justify-between text-sm">
                           <span className="font-medium text-muted-foreground">Prediction Confidence</span>
-                          <span className="font-mono font-medium">{Math.round(result.confidence * 100)}%</span>
+                          <span className="font-mono font-medium">{Math.round(result.confidence)}%</span>
                         </div>
-                        <Progress value={result.confidence * 100} className="h-2" data-testid="progress-confidence" />
+                        <Progress value={result.confidence} className="h-2" data-testid="progress-confidence" />
                       </div>
 
                       <div className="bg-primary/5 border border-primary/20 rounded-xl p-4">
