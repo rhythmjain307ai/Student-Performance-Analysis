@@ -14,3 +14,47 @@ import * as zod from "zod";
 export const HealthCheckResponse = zod.object({
   status: zod.string(),
 });
+
+/**
+ * @summary Predict student academic performance
+ */
+export const predictPerformanceBodyAttendanceMin = 0;
+export const predictPerformanceBodyAttendanceMax = 100;
+
+export const predictPerformanceBodyStudyHoursMin = 0;
+export const predictPerformanceBodyStudyHoursMax = 40;
+
+export const predictPerformanceBodyPrevGradeMin = 0;
+export const predictPerformanceBodyPrevGradeMax = 100;
+
+export const predictPerformanceBodyExtraCurricularMin = 0;
+export const predictPerformanceBodyExtraCurricularMax = 3;
+
+export const PredictPerformanceBody = zod.object({
+  gender: zod.enum(["Male", "Female"]),
+  attendance: zod
+    .number()
+    .min(predictPerformanceBodyAttendanceMin)
+    .max(predictPerformanceBodyAttendanceMax),
+  studyHours: zod
+    .number()
+    .min(predictPerformanceBodyStudyHoursMin)
+    .max(predictPerformanceBodyStudyHoursMax),
+  prevGrade: zod
+    .number()
+    .min(predictPerformanceBodyPrevGradeMin)
+    .max(predictPerformanceBodyPrevGradeMax),
+  extraCurricular: zod
+    .number()
+    .min(predictPerformanceBodyExtraCurricularMin)
+    .max(predictPerformanceBodyExtraCurricularMax),
+  parentSupport: zod.enum(["Low", "Medium", "High"]),
+  onlineClasses: zod.boolean(),
+});
+
+export const PredictPerformanceResponse = zod.object({
+  predictedGrade: zod.number(),
+  letterGrade: zod.string(),
+  passed: zod.boolean(),
+  confidence: zod.number(),
+});

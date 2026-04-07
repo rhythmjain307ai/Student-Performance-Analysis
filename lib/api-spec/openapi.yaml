@@ -10,6 +10,8 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: predict
+    description: ML prediction operations
 paths:
   /healthz:
     get:
@@ -24,6 +26,30 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /predict:
+    post:
+      operationId: predictPerformance
+      tags: [predict]
+      summary: Predict student academic performance
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PredictInput"
+      responses:
+        "200":
+          description: Prediction result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PredictResult"
+        "500":
+          description: Prediction error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PredictError"
 components:
   schemas:
     HealthStatus:
@@ -33,4 +59,61 @@ components:
           type: string
       required:
         - status
-
+    PredictInput:
+      type: object
+      properties:
+        gender:
+          type: string
+          enum: [Male, Female]
+        attendance:
+          type: number
+          minimum: 0
+          maximum: 100
+        studyHours:
+          type: number
+          minimum: 0
+          maximum: 40
+        prevGrade:
+          type: number
+          minimum: 0
+          maximum: 100
+        extraCurricular:
+          type: number
+          minimum: 0
+          maximum: 3
+        parentSupport:
+          type: string
+          enum: [Low, Medium, High]
+        onlineClasses:
+          type: boolean
+      required:
+        - gender
+        - attendance
+        - studyHours
+        - prevGrade
+        - extraCurricular
+        - parentSupport
+        - onlineClasses
+    PredictResult:
+      type: object
+      properties:
+        predictedGrade:
+          type: number
+        letterGrade:
+          type: string
+        passed:
+          type: boolean
+        confidence:
+          type: number
+      required:
+        - predictedGrade
+        - letterGrade
+        - passed
+        - confidence
+    PredictError:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error

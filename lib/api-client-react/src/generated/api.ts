@@ -5,18 +5,26 @@
  * API specification
  * OpenAPI spec version: 0.1.0
  */
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import type {
+  MutationFunction,
   QueryFunction,
   QueryKey,
+  UseMutationOptions,
+  UseMutationResult,
   UseQueryOptions,
   UseQueryResult,
 } from "@tanstack/react-query";
 
-import type { HealthStatus } from "./api.schemas";
+import type {
+  HealthStatus,
+  PredictError,
+  PredictInput,
+  PredictResult,
+} from "./api.schemas";
 
 import { customFetch } from "../custom-fetch";
-import type { ErrorType } from "../custom-fetch";
+import type { ErrorType, BodyType } from "../custom-fetch";
 
 type AwaitedInput<T> = PromiseLike<T> | T;
 
@@ -99,3 +107,89 @@ export function useHealthCheck<
 
   return { ...query, queryKey: queryOptions.queryKey };
 }
+
+/**
+ * @summary Predict student academic performance
+ */
+export const getPredictPerformanceUrl = () => {
+  return `/api/predict`;
+};
+
+export const predictPerformance = async (
+  predictInput: PredictInput,
+  options?: RequestInit,
+): Promise<PredictResult> => {
+  return customFetch<PredictResult>(getPredictPerformanceUrl(), {
+    ...options,
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...options?.headers },
+    body: JSON.stringify(predictInput),
+  });
+};
+
+export const getPredictPerformanceMutationOptions = <
+  TError = ErrorType<PredictError>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof predictPerformance>>,
+    TError,
+    { data: BodyType<PredictInput> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof predictPerformance>>,
+  TError,
+  { data: BodyType<PredictInput> },
+  TContext
+> => {
+  const mutationKey = ["predictPerformance"];
+  const { mutation: mutationOptions, request: requestOptions } = options
+    ? options.mutation &&
+      "mutationKey" in options.mutation &&
+      options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey }, request: undefined };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof predictPerformance>>,
+    { data: BodyType<PredictInput> }
+  > = (props) => {
+    const { data } = props ?? {};
+
+    return predictPerformance(data, requestOptions);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type PredictPerformanceMutationResult = NonNullable<
+  Awaited<ReturnType<typeof predictPerformance>>
+>;
+export type PredictPerformanceMutationBody = BodyType<PredictInput>;
+export type PredictPerformanceMutationError = ErrorType<PredictError>;
+
+/**
+ * @summary Predict student academic performance
+ */
+export const usePredictPerformance = <
+  TError = ErrorType<PredictError>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof predictPerformance>>,
+    TError,
+    { data: BodyType<PredictInput> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationResult<
+  Awaited<ReturnType<typeof predictPerformance>>,
+  TError,
+  { data: BodyType<PredictInput> },
+  TContext
+> => {
+  return useMutation(getPredictPerformanceMutationOptions(options));
+};

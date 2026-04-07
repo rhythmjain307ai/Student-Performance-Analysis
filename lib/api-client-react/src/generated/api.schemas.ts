@@ -8,3 +8,57 @@
 export interface HealthStatus {
   status: string;
 }
+
+export type PredictInputGender =
+  (typeof PredictInputGender)[keyof typeof PredictInputGender];
+
+export const PredictInputGender = {
+  Male: "Male",
+  Female: "Female",
+} as const;
+
+export type PredictInputParentSupport =
+  (typeof PredictInputParentSupport)[keyof typeof PredictInputParentSupport];
+
+export const PredictInputParentSupport = {
+  Low: "Low",
+  Medium: "Medium",
+  High: "High",
+} as const;
+
+export interface PredictInput {
+  gender: PredictInputGender;
+  /**
+   * @minimum 0
+   * @maximum 100
+   */
+  attendance: number;
+  /**
+   * @minimum 0
+   * @maximum 40
+   */
+  studyHours: number;
+  /**
+   * @minimum 0
+   * @maximum 100
+   */
+  prevGrade: number;
+  /**
+   * @minimum 0
+   * @maximum 3
+   */
+  extraCurricular: number;
+  parentSupport: PredictInputParentSupport;
+  onlineClasses: boolean;
+}
+
+export interface PredictResult {
+  predictedGrade: number;
+  letterGrade: string;
+  passed: boolean;
+  confidence: number;
+}
+
+export interface PredictError {
+  error: string;
+}

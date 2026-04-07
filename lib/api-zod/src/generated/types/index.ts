@@ -7,3 +7,8 @@
  */
 
 export * from "./healthStatus";
+export * from "./predictError";
+export * from "./predictInput";
+export * from "./predictInputGender";
+export * from "./predictInputParentSupport";
+export * from "./predictResult";
