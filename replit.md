@@ -16,6 +16,15 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 - **API codegen**: Orval (from OpenAPI spec)
 - **Build**: esbuild (CJS bundle)
 
+## Student Performance Analysis (Python)
+
+Located in `student_performance_analysis/`:
+- `main.py` — Complete analysis pipeline (data cleaning, statistics, hypothesis testing, ML models)
+- `student_performance.csv` — Source dataset (1000 students, 12 columns)
+- `output/` — Generated visualizations (histograms, boxplots, correlation heatmap, model comparison, feature importance)
+- **Run**: `cd student_performance_analysis && python3 main.py`
+- **Dependencies**: pandas, numpy, matplotlib, seaborn, scipy, scikit-learn (installed via pip)
+
 ## Key Commands
 
 - `pnpm run typecheck` — full typecheck across all packages

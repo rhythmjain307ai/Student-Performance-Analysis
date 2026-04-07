@@ -1,0 +1,51 @@
+Create a complete Python project for "Analysis and Prediction of Student Academic Performance using Statistical Methods and Machine Learning" using a provided dataset.
+
+Dataset details:
+- The dataset contains features such as StudyHoursPerWeek, Study Hours, AttendanceRate, Attendance (%), PreviousGrade, ParentalSupport, ExtracurricularActivities, Online Classes Taken, Gender, and FinalGrade.
+- Some columns are duplicated in meaning (e.g., StudyHoursPerWeek and Study Hours, AttendanceRate and Attendance (%)).
+
+Requirements:
+
+1. Load the dataset from a CSV file.
+
+2. Data Cleaning:
+   - Identify duplicate or redundant columns and remove or consolidate them.
+   - Drop irrelevant columns such as StudentID and Name.
+   - Handle missing values if present.
+   - Rename columns for consistency.
+
+3. Statistical Analysis:
+   - Compute mean, median, standard deviation for numerical features.
+   - Plot histograms and boxplots for key variables (Study Hours, Attendance, FinalGrade).
+   - Create a correlation matrix and heatmap.
+   - Identify which features most strongly affect FinalGrade.
+
+4. Hypothesis Testing:
+   - Perform a t-test to check if Study Hours significantly affect FinalGrade.
+   - Clearly print:
+     - Null hypothesis
+     - p-value
+     - Conclusion (accept/reject)
+
+5. Data Preprocessing:
+   - Encode categorical variables (Gender, ParentalSupport, etc.)
+   - Normalize or standardize numerical features if needed
+
+6. Machine Learning Models:
+   - Use FinalGrade as the target variable
+   - Train at least two models (Linear Regression and Random Forest or KNN)
+   - Split data into training and testing sets
+
+7. Model Evaluation:
+   - Evaluate using R2 score and Mean Squared Error
+   - Compare performance of models
+
+8. Insights and Conclusion:
+   - Print key findings from statistical analysis
+   - Explain how statistical results support the ML model
+   - Identify most important factors affecting student performance
+
+9. Use libraries:
+   pandas, numpy, matplotlib, seaborn, scipy.stats, sklearn
+
+10. Ensure code is clean, well-commented, and clearly shows statistical methods.

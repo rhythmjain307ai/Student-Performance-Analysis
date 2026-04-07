@@ -1,0 +1,38 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "Slr9oDoHdoNjbw1xVX9E1"
+uri = "file://student_performance_analysis/output/histograms.png"
+type = "image"
+title = "Histograms - Study Hours, Attendance, Final Grade"
+
+[[outputs]]
+id = "0GEP2P8u1ov74YOfkFuxX"
+uri = "file://student_performance_analysis/output/correlation_heatmap.png"
+type = "image"
+title = "Correlation Heatmap"
+
+[[outputs]]
+id = "PbFTuCEphFUPU1l6bC-r-"
+uri = "file://student_performance_analysis/output/actual_vs_predicted.png"
+type = "image"
+title = "Actual vs Predicted - Model Comparison"
+
+[[outputs]]
+id = "pkSKamnU7Snozgr0DB7jv"
+uri = "file://student_performance_analysis/output/feature_importance.png"
+type = "image"
+title = "Feature Importance (Random Forest)"
+
+[[outputs]]
+id = "7kBws_Bfaye3qpyKnooRR"
+uri = "file://student_performance_analysis/output/boxplots.png"
+type = "image"
+title = "Boxplots - Key Variables"
+
+[[outputs]]
+id = "9058Gla7sVBZnEGbO76S4"
+uri = "file://student_performance_analysis/output/lr_coefficients.png"
+type = "image"
+title = "Linear Regression Coefficients"
